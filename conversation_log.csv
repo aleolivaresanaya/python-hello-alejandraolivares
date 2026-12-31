@@ -1,0 +1,73 @@
+actor,message,tool_call,timestamp
+user,¿Qué productos tenemos actualmente en el inventario?,,2026-12-31T08:13:22.635316+00:00
+agent,{},list_products,2026-12-31T08:13:22.904752+00:00
+tool,"[{""id"": 1, ""name"": ""Leche de avena"", ""quantity"": 38.0, ""unit"": ""unidades""}, {""id"": 2, ""name"": ""Cafe arabica"", ""quantity"": 5.0, ""unit"": ""kg""}]",list_products,2026-12-31T08:13:22.926597+00:00
+agent,"**Inventario actual**
+
+| ID | Producto | Cantidad | Unidad |
+|----|----------|----------|--------|
+| 1 | Leche de avena | 38 | unidades |
+| 2 | Café arábica | 5 | kg |
+
+¿Hay algo más en lo que pueda ayudarte?",,2026-12-31T08:13:23.188559+00:00
+user,Registra un nuevo producto llamado Azúcar con 15 kg.,,2026-12-31T08:13:40.950425+00:00
+agent,"{""name"":""Azúcar"",""quantity"":15,""unit"":""kg""}",create_product,2026-12-31T08:13:41.188542+00:00
+tool,"{""id"": 3, ""name"": ""Azúcar"", ""quantity"": 15.0, ""unit"": ""kg""}",create_product,2026-12-31T08:13:41.194756+00:00
+agent,"¡He registrado el nuevo producto!
+
+**Producto añadido**
+- **ID:** 3  
+- **Nombre:** Azúcar  
+- **Cantidad:** 15 kg  
+
+¿Necesitas realizar alguna otra gestión de inventario?",,2026-12-31T08:13:41.372308+00:00
+user,Acabamos de recibir 20 unidades de leche de avena. Registra la entrega.,,2026-12-31T08:13:59.374567+00:00
+agent,"{""delta"":20,""product_id"":1}",update_stock,2026-12-31T08:13:59.771563+00:00
+tool,"{""id"": 1, ""name"": ""Leche de avena"", ""quantity"": 58.0, ""unit"": ""unidades""}",update_stock,2026-12-31T08:13:59.776060+00:00
+agent,"Se ha registrado la entrega de **20 unidades** de **Leche de avena**.
+
+**Nuevo stock**
+- **ID:** 1  
+- **Producto:** Leche de avena  
+- **Cantidad:** 58 unidades  
+
+¿Hay algo más que desees actualizar?",,2026-12-31T08:14:00.442451+00:00
+user,Vendimos 8 unidades de leche de avena. Actualiza el inventario.,,2026-12-31T08:14:14.321642+00:00
+agent,"{""delta"":-8,""product_id"":1}",update_stock,2026-12-31T08:14:14.582671+00:00
+tool,"{""id"": 1, ""name"": ""Leche de avena"", ""quantity"": 50.0, ""unit"": ""unidades""}",update_stock,2026-12-31T08:14:14.585536+00:00
+agent,"Se ha registrado la venta de **8 unidades** de **Leche de avena**.
+
+**Stock actualizado**
+- **ID:** 1  
+- **Producto:** Leche de avena  
+- **Cantidad:** 50 unidades  
+
+¿Qué más necesitas hacer?Quedo a tu disposición para cualquier otra gestión de inventario que necesites.",,2026-12-31T08:14:14.968654+00:00
+user,¿Qué productos están por agotarse?,,2026-12-31T08:14:35.000822+00:00
+agent,{},get_low_stock_alerts,2026-12-31T08:14:35.232474+00:00
+tool,"[{""id"": 2, ""name"": ""Cafe arabica"", ""quantity"": 5.0, ""unit"": ""kg""}]",get_low_stock_alerts,2026-12-31T08:14:35.237440+00:00
+agent,"**Productos con bajo stock (menos de 10 unidades/kg)**:
+
+| ID | Producto | Cantidad | Unidad |
+|----|----------|----------|--------|
+| 2 | Café arábica | 5 | kg |
+
+Este producto está por agotarse. ¿Quieres realizar alguna acción (por ejemplo, registrar una entrega o ajustar la cantidad)?",,2026-12-31T08:14:35.465020+00:00
+user,¿Cuántas unidades de leche de avena vendimos hace un momento?,,2026-12-31T08:14:49.291774+00:00
+agent,Vendimos **8 unidades** de leche de avena en la venta que registraste hace un momento.,,2026-12-31T08:14:49.572846+00:00
+user,¿Tenemos suficiente leche de avena para cubrir la semana si necesitamos 45 unidades?,,2026-12-31T08:15:05.040979+00:00
+agent,"Sí, dispones de **50 unidades** de leche de avena en stock, por lo que tienes suficiente para cubrir la demanda estimada de **45 unidades** esta semana.",,2026-12-31T08:15:05.331898+00:00
+user,¿Qué productos tenemos actualmente en el inventario?,,2026-12-31T08:16:18.586107+00:00
+agent,{},list_products,2026-12-31T08:16:18.854134+00:00
+tool,"[{""id"": 1, ""name"": ""Leche de avena"", ""quantity"": 50.0, ""unit"": ""unidades""}, {""id"": 2, ""name"": ""Cafe arabica"", ""quantity"": 5.0, ""unit"": ""kg""}, {""id"": 3, ""name"": ""Azúcar"", ""quantity"": 15.0, ""unit"": ""kg""}]",list_products,2026-12-31T08:16:18.864333+00:00
+agent,"Actualmente tienes los siguientes productos en el inventario:
+
+| ID | Producto | Cantidad | Unidad |
+|----|----------|----------|--------|
+| 1 | Leche de avena | 50.0 | unidades |
+| 2 | Café arábica | 5.0 | kg |
+| 3 | Azúcar | 15.0 | kg |
+
+¿En qué puedo ayudarte con respecto a estos productos?",,2026-12-31T08:16:19.220036+00:00
+user,¿Cuántas unidades de leche de avena vendimos en la conversación anterior?,,2026-12-31T08:16:26.144321+00:00
+agent,"No tengo registro de ventas de leche de avena en esta conversación. Si me indicas cuántas unidades se vendieron, podré actualizar el inventario o proporcionarte la información que necesites.",,2026-12-31T08:16:26.471819+00:00
