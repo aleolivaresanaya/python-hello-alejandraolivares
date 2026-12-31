@@ -1,59 +1,132 @@
-# Python Hello
+# Inventory AI Agent
 
-The most basic boilerplate to start a Python project at 4Geeks: start your very first Python project from scratch.
+## Project Description
 
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/4GeeksAcademy/python-hello)
+An AI-powered inventory management system for a coffee supplies
+store, built with Python, FastAPI and Groq.
 
-## Getting started
+The system allows users to manage inventory through natural
+language using an AI agent connected to a REST API.
 
-### Option 1: Codespaces or Dev Container (recommended)
+## Features
 
-Open this repository in GitHub Codespaces (or in VS Code with the Dev Containers extension). Everything is installed for you automatically:
+- List available products.
+- Register new products.
+- Register deliveries and sales.
+- Update stock quantities.
+- Detect low-stock products.
+- Answer inventory questions using natural language.
+- Maintain conversation memory during each session.
+- Store inventory and conversation logs in CSV files.
+- Execute tools through an agent loop.
 
-- Python 3.15
-- [uv](https://docs.astral.sh/uv/), the package and project manager
-- The 4Geeks Student extension and the Python extensions for VS Code
+## Technologies
 
-### Option 2: Local setup
+- Python
+- FastAPI
+- Uvicorn
+- Groq
+- OpenAI SDK
+- Python-dotenv
+- CSV
+- uv
 
-Make sure you have Python 3.15 or newer installed. We strongly recommend [installing uv](https://docs.astral.sh/uv/getting-started/installation/), which can also install Python for you. Then run:
+## Installation
 
-```bash
-$ uv sync
-```
+Open the repository in GitHub Codespaces or clone it locally.
 
-## What to do next?
-
-Open the `main.py` file and start writing your code.
-
-Execute your code by typing the following command on your terminal:
-
-```bash
-$ uv run main.py
-```
-
-You can create and include as many Python files (a.k.a. modules) as you want using `import` statements.
-
-### Installing packages
-
-```bash
-$ uv add requests
-```
-
-This adds the package to `pyproject.toml` and `uv.lock`, so anyone who clones your project gets the same versions with `uv sync`.
-
-## Alternative: using pip
-
-If you prefer not to use uv, you can work with the standard `venv` and `pip` tools:
+Install the project dependencies:
 
 ```bash
-$ python3 -m venv .venv
-$ source .venv/bin/activate      # On Windows: .venv\Scripts\activate
-$ python3 main.py
+uv sync
 ```
 
-To install a package, run `pip install requests`, and remember to add it to the `dependencies` list in `pyproject.toml` so your project keeps track of it.
+Create a `.env` file in the root directory:
 
-### Contributors
+```env
+GROQ_API_KEY=your_api_key_here
+```
 
-This template was built as part of the [4Geeks Python Resources](https://4geeks.com/technology/python) for learning at [4Geeks.com](https://4geeks.com) by [Alejandro Sanchez](https://twitter.com/alesanchezr) and [many other contributors](https://github.com/4GeeksAcademy/python-hello/graphs/contributors).
+Never commit your API key to GitHub.
+
+## Running the Project
+
+### Terminal 1: Start the API
+
+```bash
+uv run uvicorn api.app:app --reload
+```
+
+API documentation:
+
+http://127.0.0.1:8000/docs
+
+### Terminal 2: Start the AI Agent
+
+```bash
+uv run python agent.py
+```
+
+Type `salir` to stop the agent.
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | /inventory | List products |
+| POST | /inventory | Register a product |
+| PATCH | /inventory/{product_id} | Update stock |
+| GET | /inventory/alerts | Get low-stock products |
+
+## Agent Loop
+
+The agent follows these steps:
+
+1. Receive the user's message.
+2. Send the conversation to the language model.
+3. Identify and execute the required tools.
+4. Add tool results to the conversation.
+5. Repeat until a final response is generated.
+
+The agent has a maximum of 10 iterations per request.
+
+## Conversation Examples
+
+- What products do we currently have?
+- Register 15 kg of sugar.
+- We received 20 units of oat milk.
+- We sold 8 units of oat milk.
+- Which products are running low?
+- Do we have enough oat milk for the week if we need 45 units?
+
+## Data Persistence
+
+The `products.csv` file stores inventory information.
+
+The `conversation_log.csv` file records conversation events
+using the following columns:
+
+- actor
+- message
+- tool_call
+- timestamp
+
+New events are appended without deleting previous records.
+
+Conversation memory is maintained during the current session
+and resets when the agent restarts.
+
+## Validation
+
+The API prevents negative stock, duplicate products and
+updates to nonexistent products.
+
+## Author
+
+Alejandra Olivares Anaya
+
+## Credits
+
+Built using the Python Hello template from 4Geeks Academy.
+
+https://github.com/4GeeksAcademy/python-hello
